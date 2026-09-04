@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Hub — Online Examination System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;1,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+</head>
+<body>
+  <div id="toast"></div>
+  <!--Auth Page-->
+  <div id="auth-page" class="hidden">
+    <div class="auth-wrap">
+      <div class="auth-left">
+        <h1>Smart Online<br>Exam Platform</h1>
+        <p>Complete examination management with anti-cheat, chapter-wise question banks, real-time sync, and deep analytics.</p>
+        <div class="auth-feature">Auto-submit on tab switch</div>
+        <div class="auth-feature">Chapter-wise question bank with marks</div>
+        <div class="auth-feature">No question repetition (10 per 2 students)</div>
+        <div class="auth-feature">Real-time sync across all devices</div>
+        <div class="auth-feature">AI-powered question import from any file</div>
+        <div class="auth-feature">Dark &amp; light mode</div>
+      </div>
+      <div class="auth-right">
+        <div class="auth-theme-row">
+          <button id="auth-theme-btn" class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+        </div>
+        <h2>Sign In</h2>
+        <p class="sub">Enter your credentials to access Exam Hub</p>
+        <div class="form-group">
+          <label>Username</label>
+          <input id="login-user" class="form-control" placeholder="Enter username" type="text">
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input id="login-pass" class="form-control" placeholder="Enter password" type="password">
+        </div>
+        <div class="form-group">
+          <label>Role</label>
+          <select id="login-role" class="form-control">
+            <option value="student">Student</option>
+            <option value="teacher">Teacher</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-full" onclick="doLogin()">Sign In →</button>
+      </div>
+    </div>
+  </div>
+  <!--Main App-->
+  <div id="app" class="hidden">
+    <div class="topbar">
+      <div class="logo">Exam<span>Hub</span></div>
+      <div class="topbar-right">
+        <span style="font-size:12px;color:var(--text3);"><span class="live-dot"></span>Live</span>
+        <span id="topbar-user" style="font-size:13.5px;color:var(--text2);"></span>
+        <span id="topbar-role" class="badge-role badge-admin"></span>
+        <button id="app-theme-btn" class="theme-toggle" onclick="toggleTheme()" title="Toggle dark/light mode">🌙</button>
+        <button class="btn-logout" onclick="doLogout()">Sign out</button>
+      </div>
+    </div>
+    <div class="main-layout">
+      <div id="sidebar" class="sidebar">
+        <nav id="sidebar-nav" class="sidebar-nav"></nav>
+      </div>
+      <div id="page-content" class="content"></div>
+    </div>
+  </div>
+  <div id="exam-page-layer" class="hidden"></div>
+  <div id="modal-container"></div>
+  <script src="script.js"></script>
+</body>
+</html>
